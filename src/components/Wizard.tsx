@@ -10,9 +10,9 @@ import Typography from "@mui/material/Typography";
 
 import { useConnection } from "../contexts";
 
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useWallet } from "@trezoa/wallet-adapter-react";
 
-import * as anchor from "@project-serum/anchor";
+import * as trezoa from "@trezoa-serum/trezoa";
 import { getOwnedNFTMints, searchEntanglements } from "../utils/entangler";
 import { useHistory } from "react-router-dom";
 import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
@@ -42,7 +42,7 @@ export const Wizard = () => {
       publicKey: wallet.publicKey,
       signAllTransactions: wallet.signAllTransactions,
       signTransaction: wallet.signTransaction,
-    } as anchor.Wallet;
+    } as trezoa.Wallet;
   }, [wallet]);
 
   const handleSubmit = async (event: React.MouseEvent<HTMLElement>) => {

@@ -4,9 +4,9 @@ import SearchIcon from "@mui/icons-material/Search";
 import { useConnection } from "../contexts";
 
 import { useMemo } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useWallet } from "@trezoa/wallet-adapter-react";
 
-import * as anchor from "@project-serum/anchor";
+import * as trezoa from "@trezoa-serum/trezoa";
 import { searchEntanglements } from "../utils/entangler";
 import Typography from "@mui/material/Typography";
 import Card from "@mui/material/Card";
@@ -32,7 +32,7 @@ export const Search = () => {
       publicKey: wallet.publicKey,
       signAllTransactions: wallet.signAllTransactions,
       signTransaction: wallet.signTransaction,
-    } as anchor.Wallet;
+    } as trezoa.Wallet;
   }, [wallet]);
 
   useEffect(() => {

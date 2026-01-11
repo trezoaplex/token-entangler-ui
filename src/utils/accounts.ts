@@ -1,11 +1,11 @@
-import * as anchor from "@project-serum/anchor";
-import { Connection, PublicKey } from "@solana/web3.js";
+import * as trezoa from "@trezoa-serum/trezoa";
+import { Connection, PublicKey } from "@trezoa/web3.js";
 import {
   AccountLayout,
   MintInfo,
   MintLayout,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "@trezoa/tpl-token";
 import BN from "bn.js";
 
 import log from "loglevel";
@@ -20,17 +20,17 @@ import {
 export const TOKEN_ENTANGLER = "token_entangler";
 
 export const getTokenEntanglement = async (
-  mintA: anchor.web3.PublicKey,
-  mintB: anchor.web3.PublicKey
+  mintA: trezoa.web3.PublicKey,
+  mintB: trezoa.web3.PublicKey
 ): Promise<[PublicKey, number]> => {
-  return await anchor.web3.PublicKey.findProgramAddress(
+  return await trezoa.web3.PublicKey.findProgramAddress(
     [Buffer.from(TOKEN_ENTANGLER), mintA.toBuffer(), mintB.toBuffer()],
     TOKEN_ENTANGLEMENT_PROGRAM_ID
   );
 };
 
 export const getEpKeyFromArgs = async (
-  anchorProgram: anchor.Program,
+  anchorProgram: trezoa.Program,
   mintA: PublicKey | null,
   mintB: PublicKey | null,
   entangledPair: string | undefined
@@ -110,15 +110,15 @@ export const getCreatorTokenAccount = async (
 };
 
 export const fetchCoder = async (
-  address: anchor.Address,
+  address: trezoa.Address,
   connection: Connection
-): Promise<anchor.Coder | null> => {
+): Promise<trezoa.Coder | null> => {
   //@ts-ignore
-  return new anchor.Coder(
+  return new trezoa.Coder(
     //@ts-ignore
-    await anchor.Program.fetchIdl(address, {
+    await trezoa.Program.fetchIdl(address, {
       connection: connection,
-    } as anchor.Provider)
+    } as trezoa.Provider)
   );
 };
 
@@ -153,19 +153,19 @@ export const getCandyMachineAddress = async (
 };
 
 export async function loadTokenEntanglementProgram(
-  anchorWallet: anchor.Wallet,
+  anchorWallet: trezoa.Wallet,
   connection: Connection
 ) {
-  const provider = new anchor.Provider(connection, anchorWallet, {
+  const provider = new trezoa.Provider(connection, anchorWallet, {
     preflightCommitment: "recent",
   });
 
-  const idl = await anchor.Program.fetchIdl(
+  const idl = await trezoa.Program.fetchIdl(
     TOKEN_ENTANGLEMENT_PROGRAM_ID,
     provider
   );
   //@ts-ignore
-  return new anchor.Program(idl, TOKEN_ENTANGLEMENT_PROGRAM_ID, provider);
+  return new trezoa.Program(idl, TOKEN_ENTANGLEMENT_PROGRAM_ID, provider);
 }
 
 export const getCandyMachine = async (
@@ -237,9 +237,9 @@ export const getEditionMarkerPda = async (
 };
 
 export async function getTokenAmount(
-  anchorProgram: anchor.Program,
-  account: anchor.web3.PublicKey,
-  mint: anchor.web3.PublicKey
+  anchorProgram: trezoa.Program,
+  account: trezoa.web3.PublicKey,
+  mint: trezoa.web3.PublicKey
 ): Promise<number> {
   let amount = 0;
   if (!mint.equals(WRAPPED_SOL_MINT)) {

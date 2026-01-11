@@ -1,8 +1,8 @@
 import React from "react";
 import { useConnection } from "../contexts";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useWallet } from "@trezoa/wallet-adapter-react";
 import { useMemo, useEffect } from "react";
-import * as anchor from "@project-serum/anchor";
+import * as trezoa from "@trezoa-serum/trezoa";
 import { swapEntanglement } from "../utils/entangler";
 import { Box, Button, FormGroup, TextField } from "@mui/material";
 import Typography from "@mui/material/Typography";
@@ -32,7 +32,7 @@ export const Swap = () => {
       publicKey: wallet.publicKey,
       signAllTransactions: wallet.signAllTransactions,
       signTransaction: wallet.signTransaction,
-    } as anchor.Wallet;
+    } as trezoa.Wallet;
   }, [wallet]);
 
   useEffect(() => {

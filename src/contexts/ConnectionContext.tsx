@@ -6,7 +6,7 @@ import {
   TransactionInstruction,
   Blockhash,
   FeeCalculator,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import React, {
   useCallback,
   useContext,
@@ -19,9 +19,9 @@ import {
   TokenInfo,
   TokenListProvider,
   ENV as ChainId,
-} from "@solana/spl-token-registry";
+} from "@trezoa/tpl-token-registry";
 import { WalletSigner } from "./WalletContext/WalletContext";
-import { WalletNotConnectedError } from "@solana/wallet-adapter-base";
+import { WalletNotConnectedError } from "@trezoa/wallet-adapter-base";
 
 type UseStorageReturnValue = {
   getItem: (key: string) => string;
@@ -103,7 +103,7 @@ export type ENV = "mainnet-beta" | "testnet" | "devnet" | "localnet";
 export const ENDPOINTS = [
   {
     name: "mainnet-beta" as ENV,
-    endpoint: "https://api.metaplex.solana.com/",
+    endpoint: "https://api.metaplex.trezoa.com/",
     ChainId: ChainId.MainnetBeta,
   },
   {
@@ -175,7 +175,7 @@ export function ConnectionProvider({
     });
   }, [env, endpoint]);
 
-  // The websocket library solana/web3.js uses closes its websocket connection when the subscription list
+  // The websocket library trezoa/web3.js uses closes its websocket connection when the subscription list
   // is empty after opening its first time, preventing subsequent subscriptions from receiving responses.
   // This is a hack to prevent the list from every getting empty
   useEffect(() => {

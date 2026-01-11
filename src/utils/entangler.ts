@@ -5,11 +5,11 @@ import {
   PublicKey,
   SystemProgram,
   SYSVAR_RENT_PUBKEY,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 
 import { Connection as ContextConnection } from "../contexts";
 import { deserializeUnchecked } from "borsh";
-import * as anchor from "@project-serum/anchor";
+import * as trezoa from "@trezoa-serum/trezoa";
 import {
   SPL_ASSOCIATED_TOKEN_ACCOUNT_PROGRAM_ID,
   TOKEN_ENTANGLEMENT_PROGRAM_ID,
@@ -19,8 +19,8 @@ import {
   ASSOCIATED_TOKEN_PROGRAM_ID,
   Token,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
-import { BN } from "@project-serum/anchor";
+} from "@trezoa/tpl-token";
+import { BN } from "@trezoa-serum/trezoa";
 import { getEdition, getMetadata, getTokenAmount } from "./accounts";
 import mints from "./valid_mints.json";
 import { extendBorsh } from "./borsh";
@@ -164,17 +164,17 @@ export const decodeMetadata = (buffer: Buffer): Metadata => {
 };
 
 export const getTokenEntanglement = async (
-  mintA: anchor.web3.PublicKey,
-  mintB: anchor.web3.PublicKey
+  mintA: trezoa.web3.PublicKey,
+  mintB: trezoa.web3.PublicKey
 ): Promise<[PublicKey, number]> => {
-  return await anchor.web3.PublicKey.findProgramAddress(
+  return await trezoa.web3.PublicKey.findProgramAddress(
     [Buffer.from(TOKEN_ENTANGLER), mintA.toBuffer(), mintB.toBuffer()],
     TOKEN_ENTANGLEMENT_PROGRAM_ID
   );
 };
 
 export const getEpKeyFromArgs = async (
-  anchorProgram: anchor.Program,
+  anchorProgram: trezoa.Program,
   mintA: PublicKey | null,
   mintB: PublicKey | null,
   entangledPair: string | undefined
@@ -201,7 +201,7 @@ export const getPriceWithMantissa = async (
   price: number,
   mint: PublicKey,
   walletKeyPair: any,
-  anchorProgram: anchor.Program
+  anchorProgram: trezoa.Program
 ): Promise<number> => {
   const token = new Token(
     anchorProgram.provider.connection,
@@ -218,27 +218,27 @@ export const getPriceWithMantissa = async (
 };
 
 export async function loadTokenEntanglementProgram(
-  anchorWallet: anchor.Wallet,
+  anchorWallet: trezoa.Wallet,
   connection: Connection
 ) {
-  const provider = new anchor.Provider(connection, anchorWallet, {
+  const provider = new trezoa.Provider(connection, anchorWallet, {
     preflightCommitment: "recent",
   });
 
-  const idl = await anchor.Program.fetchIdl(
+  const idl = await trezoa.Program.fetchIdl(
     TOKEN_ENTANGLEMENT_PROGRAM_ID,
     provider
   );
   //@ts-ignore
-  return new anchor.Program(idl, TOKEN_ENTANGLEMENT_PROGRAM_ID, provider);
+  return new trezoa.Program(idl, TOKEN_ENTANGLEMENT_PROGRAM_ID, provider);
 }
 
 export const getTokenEntanglementEscrows = async (
-  mintA: anchor.web3.PublicKey,
-  mintB: anchor.web3.PublicKey
+  mintA: trezoa.web3.PublicKey,
+  mintB: trezoa.web3.PublicKey
 ): Promise<[PublicKey, number, PublicKey, number]> => {
   return [
-    ...(await anchor.web3.PublicKey.findProgramAddress(
+    ...(await trezoa.web3.PublicKey.findProgramAddress(
       [
         Buffer.from(TOKEN_ENTANGLER),
         mintA.toBuffer(),
@@ -248,7 +248,7 @@ export const getTokenEntanglementEscrows = async (
       ],
       TOKEN_ENTANGLEMENT_PROGRAM_ID
     )),
-    ...(await anchor.web3.PublicKey.findProgramAddress(
+    ...(await trezoa.web3.PublicKey.findProgramAddress(
       [
         Buffer.from(TOKEN_ENTANGLER),
         mintA.toBuffer(),
@@ -262,17 +262,17 @@ export const getTokenEntanglementEscrows = async (
 };
 
 export const getAtaForMint = async (
-  mint: anchor.web3.PublicKey,
-  buyer: anchor.web3.PublicKey
-): Promise<[anchor.web3.PublicKey, number]> => {
-  return await anchor.web3.PublicKey.findProgramAddress(
+  mint: trezoa.web3.PublicKey,
+  buyer: trezoa.web3.PublicKey
+): Promise<[trezoa.web3.PublicKey, number]> => {
+  return await trezoa.web3.PublicKey.findProgramAddress(
     [buyer.toBuffer(), TOKEN_PROGRAM_ID.toBuffer(), mint.toBuffer()],
     SPL_ASSOCIATED_TOKEN_ACCOUNT_PROGRAM_ID
   );
 };
 
 export const showEntanglement = async (
-  anchorWallet: anchor.Wallet,
+  anchorWallet: trezoa.Wallet,
   connection: Connection,
   entangledPair: string | undefined,
   mintA: string | null,
@@ -316,7 +316,7 @@ export const showEntanglement = async (
 };
 
 export const createEntanglement = async (
-  anchorWallet: anchor.Wallet,
+  anchorWallet: trezoa.Wallet,
   connection: Connection,
   treasuryMint: string | null,
   authority: string | null,
@@ -345,7 +345,7 @@ export const createEntanglement = async (
   const mintBKey = new PublicKey(mintB);
 
   if (!treasuryMint) {
-    console.log("No treasury mint detected, using SOL.");
+    console.log("No treasury mint detected, using TRZ.");
     tMintKey = WRAPPED_SOL_MINT;
   } else {
     tMintKey = new PublicKey(treasuryMint);
@@ -439,7 +439,7 @@ export function chunks(array, size) {
 }
 
 export const swapEntanglement = async (
-  anchorWallet: anchor.Wallet,
+  anchorWallet: trezoa.Wallet,
   connection: Connection,
   mintA: string | null,
   mintB: string | null,
@@ -613,7 +613,7 @@ export const swapEntanglement = async (
 };
 
 export const searchEntanglements = async (
-  anchorWallet: anchor.Wallet,
+  anchorWallet: trezoa.Wallet,
   connection: Connection,
   mint: string,
   authority: string
@@ -810,7 +810,7 @@ const getMultipleAccountsCore = async (
 };
 
 export const getOwnedNFTMints = async (
-  anchorWallet: anchor.Wallet,
+  anchorWallet: trezoa.Wallet,
   connection: Connection
 ) => {
   const anchorProgram = await loadTokenEntanglementProgram(

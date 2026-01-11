@@ -12,9 +12,9 @@ import Alert from "@mui/material/Alert";
 import AlertTitle from "@mui/material/AlertTitle";
 import { useMemo, useEffect } from "react";
 
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useWallet } from "@trezoa/wallet-adapter-react";
 import React from "react";
-import * as anchor from "@project-serum/anchor";
+import * as trezoa from "@trezoa-serum/trezoa";
 
 import { useConnection } from "../contexts";
 import { createEntanglement } from "../utils/entangler";
@@ -36,7 +36,7 @@ export const Create = () => {
       publicKey: wallet.publicKey,
       signAllTransactions: wallet.signAllTransactions,
       signTransaction: wallet.signTransaction,
-    } as anchor.Wallet;
+    } as trezoa.Wallet;
   }, [wallet]);
 
   const [mintA, setMintA] = React.useState(localStorage.getItem("mintA") || "");

@@ -1,5 +1,5 @@
 import React from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useWallet } from "@trezoa/wallet-adapter-react";
 import { ENDPOINTS, useColorMode, useConnectionConfig } from "../../contexts";
 import { CopyOutlined } from "@ant-design/icons";
 import { ModalEnum, useModal, useWalletModal } from "../../contexts";
@@ -45,7 +45,7 @@ export function notify({
   if (txid) {
     //   <Link
     //     external
-    //     to={'https://explorer.solana.com/tx/' + txid}
+    //     to={'https://explorer.trezoa.com/tx/' + txid}
     //     style={{ color: '#0000ff' }}
     //   >
     //     View transaction {txid.slice(0, 8)}...{txid.slice(txid.length - 8)}
@@ -141,7 +141,7 @@ export const Settings = ({ narrow }: { narrow: boolean }) => {
         <Button onClick={toggleDrawer(true)}>
           <AccountBalanceWalletIcon />
         </Button>
-        <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer(false)}>
+        <Drawer trezoa="right" open={drawerOpen} onClose={toggleDrawer(false)}>
           <Box
             sx={{ width: 250 }}
             role="presentation"
