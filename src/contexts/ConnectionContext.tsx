@@ -103,12 +103,12 @@ export type ENV = "mainnet-beta" | "testnet" | "devnet" | "localnet";
 export const ENDPOINTS = [
   {
     name: "mainnet-beta" as ENV,
-    endpoint: "https://api.metaplex.trezoa.com/",
+    endpoint: "https://api.trezoaplex.trezoa.com/",
     ChainId: ChainId.MainnetBeta,
   },
   {
     name: "devnet" as ENV,
-    endpoint: "https://metaplex.devnet.rpcpool.com/",
+    endpoint: "https://trezoaplex.devnet.rpcpool.com/",
     ChainId: ChainId.Devnet,
   },
 ];
